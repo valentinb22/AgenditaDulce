@@ -17,7 +17,9 @@ dentro de la app.
 - **Tareas**: cada una tiene día, hora (opcional), título, nota, color (rosa, lavanda, menta, manteca,
   cielo o durazno), aviso (a la hora, 5/10/15/30/60 minutos antes o sin aviso) y "repetir cada
   semana". Una tarea **sin hora** va arriba de todo en su día, dice "Sin hora" y no tiene aviso.
-  Cada tarea lleva un stickercito según su color: tajada de sandía, hojita o florcita.
+  Cada tarea lleva un **ícono** que se elige entre 100 dibujitos (frutas, flores, plantas,
+  animalitos y cositas) con *Elegir* o *Al azar*. Una tarea nueva ya viene con uno elegido al azar;
+  las tareas de antes siguen con el stickercito de su color hasta que se les elija uno.
 - **Pasos**: se tildan desde el panel que sube desde abajo. Al completarlos todos, la tarea queda
   hecha y sale volando una tajada de sandía.
 - **Nueva tarea** es el botón flotante de abajo a la derecha.
@@ -154,7 +156,8 @@ src/
                los 10 temas (themes.js)
   mobile/      plugins nativos de Capacitor
   renderer/    interfaz: index.html, styles.css, themes.css (generado), app.js, icons.js
-               (sandías, flores, hojas, abejita), platform-mobile.js (window.api en Android),
+               (sandías, flores, hojas, abejita), task-icons.js (los 100 íconos de las tareas),
+               platform-mobile.js (window.api en Android),
                sounds.js + sound-map.js, fx.js + fx.css, eggs.js + eggs.css (sorpresas)
 scripts/       temas, íconos, armado de la web del celu y del APK, pruebas
 tests/         pruebas de node:test

@@ -92,6 +92,8 @@
     out.title = String(t.title || '').trim().slice(0, 120) || 'Sin título';
     out.note = String(t.note || '').slice(0, 2000);
     out.color = COLORS.includes(t.color) ? t.color : 'rosa';
+    // Ícono elegido (id de task-icons.js); '' = el sticker de su color (tareas de antes).
+    out.icon = typeof t.icon === 'string' && /^[a-z0-9-]{1,32}$/.test(t.icon) ? t.icon : '';
     out.checklist = Array.isArray(t.checklist)
       ? t.checklist
           .filter((i) => i && String(i.text || '').trim())

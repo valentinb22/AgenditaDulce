@@ -6,6 +6,9 @@
   const Tasks = window.Tasks;
   const api = window.api;
   const Fx = window.Fx;
+  const TaskIcons = window.TaskIcons;
+  /** El dibujo de una tarea: su ícono elegido o, en tareas de antes, el sticker de su color. */
+  const taskArt = (task) => TaskIcons.iconSvg(task.icon) || stickerFor(task.color);
 
   // ---------- Utilidades ----------
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -335,7 +338,7 @@
     const meta = [];
     if (p.total) meta.push(`<span class="num">${p.done}/${p.total}</span>`);
     return `<li class="task c-${task.color}${st.done ? ' is-done' : ''}">
-      <span class="stk-wrap" aria-hidden="true">${stickerFor(task.color)}</span>
+      <span class="stk-wrap" aria-hidden="true">${taskArt(task)}</span>
       <button type="button" class="task-open" data-open="${key}" data-key="open:${key}" aria-label="${esc(label)}">
         <span class="t-row1" aria-hidden="true"><span class="t-time">${esc(time)}</span>${st.done ? `<span class="done-heart">${icons.heart}</span>` : ''}</span>
         <span class="t-title" aria-hidden="true" data-title="${esc(task.title)}">${esc(task.title)}</span>
@@ -738,7 +741,7 @@
           ...task,
           checklist: task.checklist.map((i) => ({ id: i.id, text: i.text, done: !!st.checks[i.id] })),
         }
-      : { id: null, date: ctxDate, time: '', title: '', note: '', color: 'rosa', checklist: [], reminderMinutes: 15, repeatWeekly: false, done: false };
+      : { id: null, date: ctxDate, time: '', title: '', note: '', color: 'rosa', icon: TaskIcons.randomIconId(), checklist: [], reminderMinutes: 15, repeatWeekly: false, done: false };
     renderEdit();
     showDrawer();
     const first = $('#f-title');
@@ -802,6 +805,16 @@
             <label for="f-note">Nota <span class="hint">(opcional)</span></label>
             <textarea class="input" id="f-note" rows="3" maxlength="2000" placeholder="Algo para recordar">${esc(t.note)}</textarea>
           </div>
+          <div class="field">
+            <span class="label" id="icon-l">Ícono</span>
+            <div class="icon-pick">
+              <span class="icon-now" id="icon-now" aria-hidden="true">${taskArt(t)}</span>
+              <span class="icon-name" id="icon-name">${esc(iconLabel(t))}</span>
+              <button type="button" class="btn btn-secondary" data-act="icon-random" aria-label="Elegir otro ícono al azar">Al azar</button>
+              <button type="button" class="btn btn-secondary" data-act="icon-toggle" aria-expanded="false" aria-controls="icon-grid">Elegir</button>
+            </div>
+            <div class="icon-grid-wrap" id="icon-grid" role="radiogroup" aria-labelledby="icon-l" hidden></div>
+          </div>
           <fieldset>
             <legend>Color</legend>
             <div class="swatches">
@@ -830,6 +843,37 @@
         </div>
         <div class="d-foot" id="foot">${footHTML(isNew)}</div>
       </form>`;
+  }
+
+  const iconLabel = (t) => TaskIcons.iconName(t.icon) || 'El de su color';
+
+  /** Los 100 íconos, por categoría; se dibujan recién la primera vez que se abre la lista. */
+  function iconGridHTML(current) {
+    return TaskIcons.CATEGORIES.map((c) => `<p class="icon-cat" aria-hidden="true">${c.name}</p>
+      <div class="icon-grid">${TaskIcons.TASK_ICONS.filter((i) => i.cat === c.id).map((i) =>
+        `<label class="icon-opt" title="${esc(i.name)}"><input type="radio" name="icon" value="${i.id}" aria-label="${esc(i.name)}" ${i.id === current ? 'checked' : ''}>${i.svg}</label>`).join('')}</div>`).join('');
+  }
+
+  function showIcon() {
+    const t = drawer.draft;
+    $('#icon-now').innerHTML = taskArt(t);
+    $('#icon-name').textContent = iconLabel(t);
+    Fx.replay($('#icon-now'), 'icon-pop', 400);
+    const r = elDrawer.querySelector(`#icon-grid input[value="${t.icon}"]`);
+    if (r) r.checked = true;
+  }
+
+  function toggleIconGrid(open) {
+    const grid = $('#icon-grid');
+    const btn = $('[data-act="icon-toggle"]', elDrawer);
+    if (open && !grid.firstChild) grid.innerHTML = iconGridHTML(drawer.draft.icon);
+    grid.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    btn.textContent = open ? 'Listo' : 'Elegir';
+    if (open) {
+      const cur = grid.querySelector('input:checked') || grid.querySelector('input');
+      cur.closest('.icon-opt').scrollIntoView({ block: 'nearest' });
+    }
   }
 
   function footHTML(isNew) {
@@ -913,7 +957,7 @@
     const prev = isNew ? null : findTask(drawer.taskId);
     const payload = {
       id: drawer.taskId || undefined,
-      date: t.date, time: t.time, title: t.title, note: t.note, color: t.color,
+      date: t.date, time: t.time, title: t.title, note: t.note, color: t.color, icon: t.icon || '',
       reminderMinutes: t.reminderMinutes, repeatWeekly: t.repeatWeekly,
       // En tareas repetidas el estado vive en cada ocurrencia, no en el paso.
       checklist: t.checklist.map((i) => ({ id: i.id, text: i.text, done: t.repeatWeekly ? false : i.done })),
@@ -1011,6 +1055,21 @@
       case 'add-step':
         addStep();
         break;
+      case 'icon-toggle': {
+        const open = $('#icon-grid').hidden;
+        sfx(open ? 'open' : 'back');
+        toggleIconGrid(open);
+        break;
+      }
+      case 'icon-random': {
+        const t = drawer.draft;
+        let id = t.icon;
+        while (id === t.icon) id = TaskIcons.randomIconId();
+        t.icon = id;
+        sfx('select');
+        showIcon();
+        break;
+      }
       case 'ask-delete':
         readForm();
         showConfirm();
@@ -1027,6 +1086,13 @@
 
   elDrawer.addEventListener('change', async (e) => {
     const inp = e.target;
+    if (inp.name === 'icon') {
+      drawer.draft.icon = inp.value; // el sonido (select) lo pone sound-map.js
+      showIcon();
+      toggleIconGrid(false);
+      $('[data-act="icon-toggle"]', elDrawer).focus();
+      return;
+    }
     if (inp.id === 'set-sound') {
       setState(await api.setSettings({ soundsOn: inp.checked }));
       return;

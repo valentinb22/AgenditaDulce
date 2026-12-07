@@ -211,6 +211,42 @@ async function phone(w, h, tag) {
   check(noTime.first === `Tejer un ratito ${tag}` && noTime.label === 'Sin hora', `${tag}: va primera en el día y dice «Sin hora»`);
   await snap(`mobile-sin-hora-${tag}.png`);
 
+  // Ícono: sin elegir, la tarea guarda el que vino al azar y la tarjeta lo muestra.
+  const rnd = await js(`(() => { const t = window.__tf.tasks().find((x) => x.title === 'Tejer un ratito ${tag}');
+    const card = [...document.querySelectorAll('.task')].find((c) => c.querySelector('.t-title').dataset.title === t.title);
+    return { icon: t.icon, ok: !!window.TaskIcons.iconSvg(t.icon), shown: !!card.querySelector('.stk-wrap svg[data-ticon="' + t.icon + '"]') }; })()`);
+  check(rnd.ok && rnd.shown, `${tag}: sin elegir ícono se guarda uno al azar y se ve en la tarjeta (${rnd.icon})`);
+  // Elegir uno: «Elegir» abre los 100 por categoría; tocar el gatito lo elige y cierra la lista.
+  await P.tap(fab[0], fab[1]);
+  await wait(400);
+  const pre = await js(`(() => ({ svg: !!document.querySelector('#icon-now svg.ticon'), name: document.getElementById('icon-name').textContent,
+    hidden: document.getElementById('icon-grid').hidden }))()`);
+  check(pre.svg && pre.name && pre.name !== 'El de su color' && pre.hidden, `${tag}: tarea nueva con un ícono ya elegido (${pre.name})`);
+  await js(`document.querySelector('[data-act="icon-toggle"]').scrollIntoView({ block: 'center' }); true`);
+  await wait(300);
+  const elegir = await P.center('[data-act="icon-toggle"]');
+  await P.tap(elegir[0], elegir[1]);
+  await wait(400);
+  const grid = await js(`(() => ({ open: !document.getElementById('icon-grid').hidden, n: document.querySelectorAll('#icon-grid input[name="icon"]').length,
+    cats: [...document.querySelectorAll('#icon-grid .icon-cat')].map((p) => p.textContent).join(','), checked: (document.querySelector('#icon-grid input:checked') || {}).value }))()`);
+  check(grid.open && grid.n === 100 && grid.cats === 'Frutas,Flores,Plantas,Animalitos,Cositas', `${tag}: «Elegir» muestra los 100 íconos por categoría (${grid.n}: ${grid.cats})`);
+  check(!!grid.checked, `${tag}: en la lista está marcado el ícono que vino elegido`);
+  await audit(js, `${tag} elegir ícono`);
+  await snap(`mobile-iconos-${tag}.png`);
+  await js(`document.querySelector('#icon-grid input[value="gatito"]').closest('.icon-opt').scrollIntoView({ block: 'center' }); true`);
+  await wait(300);
+  const gato = await P.center('.icon-opt:has(input[value="gatito"])');
+  await P.tap(gato[0], gato[1]);
+  await wait(400);
+  check(await js(`document.getElementById('icon-grid').hidden && document.getElementById('icon-name').textContent === 'Gatito'`), `${tag}: tocar el gatito lo elige y cierra la lista`);
+  await js(`(() => { document.getElementById('f-title').value = 'Darle de comer al gato ${tag}'; document.querySelector('#drawer form').requestSubmit(); return true; })()`);
+  await wait(700);
+  const cat = await js(`(() => { const t = window.__tf.tasks().find((x) => x.title === 'Darle de comer al gato ${tag}');
+    const card = [...document.querySelectorAll('.task')].find((c) => c.querySelector('.t-title').dataset.title === t.title);
+    return { icon: t.icon, shown: !!card && !!card.querySelector('.stk-wrap svg[data-ticon="gatito"]') }; })()`);
+  check(cat.icon === 'gatito' && cat.shown, `${tag}: la tarea guarda el gatito y la tarjeta lo muestra (${JSON.stringify(cat)})`);
+  await snap(`mobile-icono-gatito-${tag}.png`);
+
   // Deslizar con el dedo: al día siguiente. Se parte del miércoles de esta semana (si hoy es
   // domingo, deslizar desde hoy ya cambiaría de semana y el resto de la prueba no tendría sentido).
   const wed = Occ.toISO(Occ.addDays(Occ.mondayOf(new Date()), 2));
