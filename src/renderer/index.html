@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://api.github.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Agendita Dulce</title>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="themes.css">
+  <link rel="stylesheet" href="fx.css">
+  <link rel="stylesheet" href="eggs.css">
+  <link rel="stylesheet" href="cursor.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar" id="topbar">
+      <div class="brand">
+        <span class="logo" id="logo"></span>
+        <div class="brand-text">
+          <h1>Agendita Dulce</h1>
+          <p class="range" id="range" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="sky" aria-hidden="true"><span class="drifter" id="drifter"></span></div>
+
+      <nav class="week-nav" aria-label="Cambiar de semana">
+        <button type="button" class="btn btn-secondary btn-nav" id="prev" title="Semana anterior"><span data-icon="chevL"></span><span class="btn-label">Anterior</span></button>
+        <button type="button" class="btn btn-secondary" id="today">Hoy</button>
+        <button type="button" class="btn btn-secondary btn-nav" id="next" title="Semana siguiente"><span class="btn-label">Siguiente</span><span data-icon="chevR"></span></button>
+      </nav>
+
+      <div class="toggles">
+        <button type="button" class="btn-icon" id="notif" aria-pressed="false"></button>
+        <button type="button" class="btn-icon" id="settings" aria-label="Ajustes" title="Ajustes" data-icon="gear"></button>
+      </div>
+
+      <button type="button" class="btn-icon btn-account" id="account" hidden></button>
+
+      <button type="button" class="btn btn-primary" id="new"><span data-icon="plus"></span><span class="fab-label">Nueva tarea</span></button>
+
+      <nav class="daystrip" id="daystrip" aria-label="Días de la semana"></nav>
+
+      <span class="deco deco-sparkle-a" id="deco-a" aria-hidden="true"></span>
+      <span class="deco deco-heart-a" id="deco-b" aria-hidden="true"></span>
+    </header>
+
+    <main class="board" id="board" aria-label="Tareas de la semana"></main>
+  </div>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden></aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../shared/occ.js"></script>
+  <script src="../shared/special.js"></script>
+  <script src="../shared/themes.js"></script>
+  <script src="../shared/update.js"></script>
+  <script src="../shared/tasks.js"></script>
+  <script src="../shared/firebase-config.js"></script>
+  <!-- mobile:platform (la app de Android agrega acá sus módulos y window.api) -->
+  <script src="icons.js"></script>
+  <script src="sounds.js"></script>
+  <script src="sound-map.js"></script>
+  <script src="fx.js"></script>
+  <script src="eggs.js"></script>
+  <script src="app.js"></script>
+  <script src="account.js"></script>
+</body>
+</html>

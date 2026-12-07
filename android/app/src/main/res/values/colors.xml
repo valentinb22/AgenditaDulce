@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Paleta de Agendita Dulce (DESIGN.md) -->
+    <color name="tf_bg">#FFF1F3</color>
+    <color name="tf_bg_dark">#1C1024</color>
+    <color name="tf_primary">#C5485F</color>
+    <color name="tf_ink">#5A2A33</color>
+    <color name="colorPrimary">#C5485F</color>
+    <color name="colorPrimaryDark">#A83A50</color>
+    <color name="colorAccent">#8FCB8F</color>
+</resources>

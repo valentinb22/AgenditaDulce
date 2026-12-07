@@ -1,0 +1,31 @@
+/* Cursores tiernos (SVG propios, 32×32). Van con !important para ganarle a los
+   `cursor: pointer` sueltos de styles.css sin tener que tocarlos uno por uno.
+   Si un cursor no carga, se usa el normal de Windows. */
+:root {
+  --cur-arrow: url("cursors/arrow.svg") 3 2, default;
+  --cur-wand: url("cursors/wand.svg") 8 8, pointer;
+  --cur-text: url("cursors/ibeam.svg") 16 16, text;
+}
+
+/* Solo con mouse: en pantallas táctiles (Android) no hay cursor. */
+@media (hover: hover) and (pointer: fine) {
+  html, body { cursor: var(--cur-arrow); }
+
+  button, a[href], label, select, summary,
+  [role="button"], [role="switch"], [role="tab"],
+  input[type="checkbox"], input[type="radio"], input[type="range"],
+  input[type="date"], input[type="time"],
+  .switch-row, .switch, .swatch, .chip, .task, .day-add,
+  input::-webkit-calendar-picker-indicator {
+    cursor: var(--cur-wand) !important;
+  }
+
+  input[type="text"], input[type="search"], input[type="email"], input[type="password"], input:not([type]), textarea,
+  [contenteditable="true"] {
+    cursor: var(--cur-text) !important;
+  }
+
+  button:disabled, input:disabled, select:disabled, [aria-disabled="true"] {
+    cursor: not-allowed !important;
+  }
+}

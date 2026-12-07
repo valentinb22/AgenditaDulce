@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 o anterior: lo mismo que data_extraction_rules.xml (tareas sí, sesión de Firebase no). -->
+<full-backup-content>
+    <exclude domain="root" path="app_webview/" />
+</full-backup-content>

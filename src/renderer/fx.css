@@ -1,0 +1,319 @@
+/* Agendita Dulce — animaciones (ver fx.js). Solo transform/opacity; decoraciones
+   con pointer-events: none. Todo se apaga con prefers-reduced-motion. */
+
+:root {
+  --spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+  --soft: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Ventana oculta: loops en pausa. */
+html.fx-paused *, html.fx-paused *::before, html.fx-paused *::after { animation-play-state: paused !important; }
+/* En reposo (nadie usa la ventana, ver fx.js): los loops de ambiente se congelan donde estén.
+   Las capas de efectos siguen, para que lo que ya está volando termine. */
+html.fx-idle .app *, html.fx-idle .app *::after, html.fx-idle .drawer * { animation-play-state: paused !important; }
+
+/* ---------- Capas de efectos ---------- */
+.fx-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; contain: strict; }
+.fx-layer * { pointer-events: none; }
+.fx-sky { z-index: 15; }   /* sobre el tablero, debajo del velo (20) y del panel (30) */
+.fx-party { z-index: 35; } /* sobre el panel, debajo del toast (40) */
+.fx-top { z-index: 50; }
+
+/* Colores de florcitas */
+.f-pink { --bf-a: #F9A8D4; --bf-b: #FBCFE8; }
+.f-lavender { --bf-a: #C4B5FD; --bf-b: #DDD6FE; }
+.f-mint { --bf-a: #A7F3D0; --bf-b: #C4F5DF; }
+
+/* ---------- Alas: cada ala se pliega hacia el cuerpo ---------- */
+.art .bf-wing { transform-box: view-box; transform-origin: 24px 24px; }
+@keyframes wing-flap { from { transform: scaleX(1); } to { transform: scaleX(0.38); } }
+
+/* Loops infinitos: se anima la caja del SVG entero (scale/translate/opacity), nunca sus
+   nodos internos. Así los mueve el compositor y el hilo principal queda quieto; animar
+   un <g> dentro del SVG obliga a recalcular estilo + layout en cada cuadro (medido:
+   ~180 layouts/s y ~80 % de un núcleo). Como la florcita es simétrica, un scaleX del
+   SVG entero se ve igual que plegar cada ala hacia el cuerpo. */
+@keyframes flap-soft { from { scale: 1 1; } to { scale: 0.76 1; } }
+@keyframes flap-fast { from { scale: 1 1; } to { scale: 0.45 1; } }
+@keyframes flap-rest {
+  0%, 100% { scale: 1 1; }
+  30% { scale: 0.5 1; }
+  58% { scale: 1 1; }
+  78% { scale: 0.66 1; }
+}
+
+/* ---------- Ambiente por "respiros" (ver fx.js) ----------
+   Medido: con cualquier loop infinito andando, el compositor dibuja 60 cuadros por segundo
+   y eso solo ya cuesta 20-40 % de un núcleo, aunque el loop sea transform/opacity. Por eso
+   el ambiente no es infinito: cada ~10 s fx.js pone html.amb-go y todo "respira" junto
+   durante ~3.6 s (aletea el logo, titilan los brillitos, sube un corazón, brilla el número
+   de hoy, respiran las florcitas dormidas). Entre respiro y respiro no se mueve nada, así
+   que no se dibuja ningún cuadro. Cada animación empieza y termina en su pose de reposo. */
+
+/* Logo: dos aleteos suaves por respiro; al pasar el mouse aletea rápido y da un saltito. */
+.logo .art { will-change: transform; }
+.amb-go .logo .art { animation: flap-soft 0.8s ease-in-out 4 alternate; }
+.logo:hover .art { scale: 1; }
+.logo:hover .bf-wing { animation: wing-flap 0.16s ease-in-out infinite alternate; }
+.logo:hover .art { animation: hop 560ms var(--spring); will-change: auto; }
+@keyframes hop {
+  0% { transform: translateY(0) rotate(0); }
+  35% { transform: translateY(-6px) rotate(-8deg); }
+  65% { transform: translateY(-2px) rotate(5deg); }
+  100% { transform: translateY(0) rotate(0); }
+}
+
+/* Florcita del encabezado: aletea (flap-fast, en styles.css junto a su "bob"). */
+.drifter { will-change: transform; }
+
+/* ---------- Brillitos y corazones del cielo del encabezado ---------- */
+.deco-sparkle-a .sticker, .sky-spark .sticker { opacity: 0.9; transform-origin: 50% 50%; will-change: transform, opacity; }
+.deco-heart-a .sticker { transform-origin: 50% 60%; will-change: transform; }
+.amb-go .deco-sparkle-a .sticker, .amb-go .sky-spark .sticker { animation: twinkle 2.4s ease-in-out both; }
+.amb-go .deco-heart-a .sticker { animation: heart-breathe 2.6s ease-in-out both; }
+/* El brillito tiene simetría de 90°: terminar en 90deg se ve igual que el reposo. */
+@keyframes twinkle {
+  0% { transform: scale(1) rotate(0); opacity: 0.9; }
+  25% { transform: scale(1.35) rotate(25deg); opacity: 1; }
+  50% { transform: scale(0.7) rotate(45deg); opacity: 0.5; }
+  75% { transform: scale(1.05) rotate(70deg); opacity: 0.9; }
+  100% { transform: scale(1) rotate(90deg); opacity: 0.9; }
+}
+@keyframes heart-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+
+.sky-spark, .sky-heart { position: absolute; pointer-events: none; display: block; }
+.sky-spark .sticker, .sky-heart .sticker { width: 100%; height: 100%; display: block; }
+.sky-spark { width: 11px; height: 11px; }
+.sk-1 { left: 18%; top: 2px; }
+.sk-1 .sticker { animation-delay: 0.5s; }
+.sk-2 { left: 52%; top: 32px; width: 9px; height: 9px; }
+.sk-2 .sticker { animation-delay: 1.1s; }
+.sk-3 { left: 84%; top: 6px; }
+.sk-3 .sticker { animation-delay: 0.2s; }
+/* En cada respiro sube uno de los corazones (fx.js le pone .rise, turnándolos). */
+.sky-heart { width: 10px; height: 10px; bottom: 0; opacity: 0; will-change: transform, opacity; }
+.amb-go .sky-heart.rise { animation: sky-rise 3.6s linear both; }
+.sh-1 { left: 30%; }
+.sh-2 { left: 66%; }
+.sh-3 { left: 92%; width: 8px; height: 8px; }
+@keyframes sky-rise {
+  0% { transform: translate(0, 4px) scale(0.6); opacity: 0; }
+  15% { opacity: 0.45; }
+  50% { transform: translate(5px, -18px) scale(0.9); opacity: 0.4; }
+  100% { transform: translate(-3px, -40px) scale(1); opacity: 0; }
+}
+
+/* ---------- Florcitas que cruzan ---------- */
+.flyer { position: absolute; left: 0; top: 0; width: 28px; height: 28px; will-change: transform; }
+/* Sin drop-shadow: un filtro sobre algo que aletea se recalcula en cada cuadro. */
+.flyer .art { width: 28px; height: 28px; display: block; }
+.flyer-wave { animation: wave 2.4s ease-in-out infinite alternate; }
+.flyer.ltr .flyer-tilt { transform: rotate(14deg); }
+.flyer.rtl .flyer-tilt { transform: rotate(-14deg); }
+.flyer .art { animation: flap-fast 0.22s ease-in-out infinite alternate; will-change: transform; }
+.flyer-wave { will-change: transform; }
+.flyer.parked .flyer-wave { animation: none; }
+@keyframes wave {
+  0% { transform: translateY(-14px) rotate(-4deg); }
+  100% { transform: translateY(14px) rotate(4deg); }
+}
+
+/* ---------- Chispitas de clic ---------- */
+.spark {
+  position: fixed; width: 10px; height: 10px; margin: -5px 0 0 -5px;
+  animation: spark 440ms var(--soft) forwards;
+}
+.spark .spark-ico { width: 100%; height: 100%; display: block; }
+.s-pink { color: #F472B6; }
+.s-lav { color: #A78BFA; }
+.s-butter { color: #FBBF24; }
+@keyframes spark {
+  0% { transform: translate(0, 0) scale(0.2) rotate(0); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(1) rotate(var(--r)); opacity: 0; }
+}
+
+/* Corazones al tildar */
+.burst { position: fixed; width: 12px; height: 12px; color: var(--primary); animation: burst 420ms var(--ease) forwards; }
+.burst:nth-child(odd) { color: var(--lavender); }
+.burst svg { width: 100%; height: 100%; display: block; }
+@keyframes burst {
+  from { transform: translate(-50%, -50%) scale(0.3); opacity: 1; }
+  to { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1); opacity: 0; }
+}
+
+/* Tarea hecha: mariposita y corazones que suben */
+.mini-fly { position: fixed; width: 22px; height: 22px; margin: -11px 0 0 -11px; animation: mini-rise 950ms var(--soft) forwards; }
+.mini-fly .art { width: 100%; height: 100%; display: block; }
+.mini-fly .bf-wing { animation: wing-flap 0.14s ease-in-out infinite alternate; }
+@keyframes mini-rise {
+  0% { transform: translate(0, 0) scale(0.3); opacity: 0; }
+  20% { transform: translate(calc(var(--sx) * -0.3), -18px) scale(1); opacity: 1; }
+  60% { transform: translate(calc(var(--sx) * 0.6), -52px) scale(1); opacity: 1; }
+  100% { transform: translate(var(--sx), -86px) scale(0.85); opacity: 0; }
+}
+.float-heart { position: fixed; width: 10px; height: 10px; margin: -5px 0 0 -5px; color: var(--pink); opacity: 0; animation: float-up 900ms var(--soft) forwards; }
+.float-heart svg { width: 100%; height: 100%; display: block; }
+@keyframes float-up {
+  0% { transform: translateY(0) scale(0.4); opacity: 0; }
+  25% { opacity: 0.95; }
+  100% { transform: translateY(-64px) scale(1.1); opacity: 0; }
+}
+
+/* Festejo del día */
+.party-fly, .party-heart { position: fixed; opacity: 0; }
+.party-fly { width: 30px; height: 30px; }
+.party-fly .art { width: 100%; height: 100%; display: block; }
+.party-fly .bf-wing { animation: wing-flap 0.2s ease-in-out infinite alternate; }
+.party-heart { width: 14px; height: 14px; }
+.party-heart svg { width: 100%; height: 100%; display: block; }
+
+/* ---------- Tarjetas ---------- */
+.task { isolation: isolate; transition: box-shadow var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), background-color var(--t-med) var(--ease), translate var(--t-med) var(--ease), scale 120ms var(--ease); }
+/* Extiende el área de hover 4 px hacia abajo para que la tarjeta levantada no "tiemble". */
+.task::before { content: ''; position: absolute; inset: 0 0 -4px 0; z-index: -1; border-radius: inherit; }
+.task:hover { translate: 0 -2px; }
+.task:hover .stk-wrap { animation: tape-wiggle 520ms ease-in-out; }
+.task:active { scale: 0.985; }
+.task:has(.task-check:active) { scale: 1; }
+@keyframes tape-wiggle {
+  0%, 100% { transform: rotate(0); }
+  30% { transform: rotate(-6deg); }
+  60% { transform: rotate(4deg); }
+  80% { transform: rotate(-2deg); }
+}
+
+/* Entrada con resorte (al cambiar de semana / al abrir), escalonada por columna y fila. */
+.day:nth-child(2) { --col: 1; } .day:nth-child(3) { --col: 2; } .day:nth-child(4) { --col: 3; }
+.day:nth-child(5) { --col: 4; } .day:nth-child(6) { --col: 5; } .day:nth-child(7) { --col: 6; }
+.task:nth-child(2) { --row: 1; } .task:nth-child(3) { --row: 2; } .task:nth-child(4) { --row: 3; }
+.task:nth-child(n+5) { --row: 4; }
+.board.enter .task, .board.enter .empty {
+  animation: card-in 300ms var(--spring) both;
+  animation-delay: calc(var(--col, 0) * 35ms + var(--row, 0) * 30ms);
+}
+@keyframes card-in {
+  from { transform: translateY(10px) scale(0.94); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.task.card-new { animation: card-new 520ms var(--spring); }
+@keyframes card-new {
+  0% { transform: scale(0.85); opacity: 0.2; }
+  60% { transform: scale(1.04); opacity: 1; }
+  100% { transform: scale(1); }
+}
+.task.just-done { animation: card-done 480ms var(--spring); }
+@keyframes card-done {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.045, 0.97); }
+  70% { transform: scale(0.985, 1.01); }
+  100% { transform: scale(1); }
+}
+
+/* Barras de progreso: escala (no ancho) y brillo al crecer. */
+.bar > i { width: 100%; transform: scaleX(var(--p, 0)); transform-origin: 0 50%; position: relative; overflow: hidden; transition: transform 420ms var(--soft); }
+.bar.grow > i::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.75) 50%, transparent 100%);
+  animation: shimmer 700ms ease-out forwards;
+}
+@keyframes shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+
+/* Hoy: el número brilla suave en cada respiro. El halo está dibujado una vez (sombra
+   quieta en un pseudo-elemento) y solo se anima su opacidad: nada de box-shadow ni
+   filter animados. */
+.day.is-today .dnum { position: relative; isolation: isolate; }
+.day.is-today .dnum::after {
+  content: ''; position: absolute; inset: -3px; border-radius: 999px; z-index: -1;
+  background: var(--lavender);
+  box-shadow: 0 0 0 3px var(--today-ring), 0 0 12px 4px var(--today-glow);
+  opacity: 0; pointer-events: none;
+  will-change: opacity;
+}
+.amb-go .day.is-today .dnum::after { animation: breathe-glow 3.4s ease-in-out both; }
+@keyframes breathe-glow {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 0.55; }
+}
+
+/* Día vacío: la florcita dormida respira y sus "z" suben (cada una es su propia capa SVG). */
+.sleepy.sl-main { transform-origin: 48% 79%; will-change: transform; }
+.amb-go .sleepy.sl-main { animation: sleepy-breathe 3.4s ease-in-out both; }
+@keyframes sleepy-breathe {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(0.96, 0.985); }
+}
+/* Las "z" quedan visibles en reposo (se nota que duerme) y en cada respiro salen de nuevo. */
+.sleepy.sl-zs { will-change: transform, opacity; }
+.amb-go .sleepy.sl-zs { animation: zfloat 2.6s ease-in-out both; }
+.sl-zs1 { transform-origin: 69% 36%; }
+.sl-zs2 { transform-origin: 80% 18%; animation-delay: 0.45s; }
+.sl-zs3 { transform-origin: 89% 6%; animation-delay: 0.9s; }
+@keyframes zfloat {
+  0% { transform: none; opacity: 1; }
+  30% { transform: translate(4px, -6px) scale(1.05); opacity: 0; }
+  31% { transform: translate(-2px, 5px) scale(0.7); opacity: 0; }
+  60% { opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+
+/* ---------- Panel lateral ---------- */
+.d-art { position: absolute; left: 20px; top: 0; width: 28px; height: 28px; pointer-events: none; rotate: 10deg; }
+.d-art .art { width: 100%; height: 100%; display: block; }
+.d-art .art { will-change: transform; }
+.amb-go .d-art .art { animation: flap-rest 1.7s ease-in-out both; }
+.drawer.landing .d-art .art { animation: none; }
+.drawer.landing .d-art { animation: land 760ms var(--soft) both; }
+.drawer.landing .d-art .bf-wing { animation: wing-flap 0.13s ease-in-out 6 alternate; }
+@keyframes land {
+  0% { transform: translate(90px, -40px) rotate(24deg) scale(0.7); opacity: 0; }
+  25% { opacity: 1; }
+  70% { transform: translate(-3px, 3px) rotate(-6deg) scale(1); }
+  100% { transform: none; opacity: 1; }
+}
+.checklist li:nth-child(2), .edit-list li:nth-child(2) { --i: 1; }
+.checklist li:nth-child(3), .edit-list li:nth-child(3) { --i: 2; }
+.checklist li:nth-child(4), .edit-list li:nth-child(4) { --i: 3; }
+.checklist li:nth-child(5), .edit-list li:nth-child(5) { --i: 4; }
+.checklist li:nth-child(n+6), .edit-list li:nth-child(n+6) { --i: 5; }
+.drawer.landing .checklist li, .drawer.landing .edit-list li {
+  animation: item-in 280ms var(--spring) both;
+  animation-delay: calc(140ms + var(--i, 0) * 40ms);
+}
+@keyframes item-in {
+  from { transform: translateX(14px) scale(0.96); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.edit-item.item-new { animation: item-in 280ms var(--spring); }
+
+/* Campo con error: sacudoncito. */
+.shake { animation: shake 340ms ease-in-out; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
+}
+
+/* ---------- Toast ---------- */
+.toast.bump { animation: toast-pop 460ms var(--spring); }
+.toast.bump .ico { animation: heartbeat 900ms ease-in-out 2; transform-origin: 50% 60%; }
+@keyframes toast-pop {
+  0% { transform: scale(0.82); }
+  60% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.3); }
+  30% { transform: scale(0.95); }
+  45% { transform: scale(1.22); }
+  65% { transform: scale(1); }
+}
+
+/* ---------- Movimiento reducido: todo quieto, decoraciones que se mueven, ocultas ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .fx-layer, .sky-heart { display: none !important; }
+  .task:hover, .task:active { translate: none; scale: none; }
+}

@@ -1,0 +1,29 @@
+node_modules/
+dist/
+data/
+.cache/
+.taste-skill/
+out/
+shots/
+*.log
+
+# skills de terceros (instaladas localmente)
+.claude/skills/
+
+# Android (Capacitor): web generada, compilaciones y firmas (la llave vive en D:\Dev\keys)
+mobile/www/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.jks
+*.keystore
+keystore.properties
+
+# Emuladores de Firebase
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+.firebase/
+
+.superpowers/

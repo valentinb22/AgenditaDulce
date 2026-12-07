@@ -1,0 +1,84 @@
+<style>
+  .themes { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:22px; margin-top:18px; }
+  .th { cursor:pointer; border-radius:22px; padding:10px; border:2px solid transparent; transition:border-color .15s; }
+  .th.selected { border-color:#E85A71; }
+  .th h3 { margin:10px 4px 2px; font-size:16px; }
+  .th p { margin:0 4px; font-size:13px; opacity:.75; }
+  .phone { --r:18px; width:100%; aspect-ratio: 9/16.5; border-radius:28px; background:var(--bg); color:var(--ink);
+           box-shadow:0 6px 24px rgba(0,0,0,.12); overflow:hidden; position:relative; font-family: "Nunito", system-ui, sans-serif; padding:14px 12px; box-sizing:border-box; }
+  .phone .hd { display:flex; align-items:center; gap:8px; }
+  .phone .logo { width:38px; height:38px; border-radius:12px; background:var(--card); display:grid; place-items:center; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  .phone .name { font-weight:800; font-size:17px; line-height:1.1; color:var(--ink); }
+  .phone .sub { font-size:11px; color:var(--soft); font-weight:600; }
+  .phone .flower { position:absolute; }
+  .phone .strip { display:flex; justify-content:space-between; margin:14px 0 10px; }
+  .phone .d { width:28px; text-align:center; font-size:10px; color:var(--soft); font-weight:700; border-radius:10px; padding:4px 0; }
+  .phone .d b { display:block; font-size:14px; color:var(--ink); }
+  .phone .d.today { background:var(--today); }
+  .phone .d.today b { color:var(--onToday); }
+  .phone .dt { font-weight:800; font-size:14px; color:var(--accentInk); margin:6px 2px 8px; }
+  .phone .card { background:var(--card); border-radius:var(--r); padding:10px 12px 10px; margin-bottom:10px; border:1.5px solid var(--border); position:relative; }
+  .phone .card .tm { font-size:11px; font-weight:700; color:var(--soft); }
+  .phone .card .tt { font-size:14px; font-weight:700; margin:3px 0 7px; }
+  .phone .bar { height:6px; border-radius:6px; background:var(--track); overflow:hidden; }
+  .phone .bar i { display:block; height:100%; width:50%; background:var(--primary); border-radius:6px; }
+  .phone .card.done { background:var(--doneBg); border-color:var(--doneBorder); }
+  .phone .card.done .tt { text-decoration:line-through; color:var(--doneInk); }
+  .phone .card.done .bar i { width:100%; background:var(--doneInk); }
+  .phone .tag { position:absolute; top:-7px; left:12px; }
+  .phone .fab { position:absolute; right:12px; bottom:14px; background:var(--primary); color:var(--onPrimary); font-weight:800; font-size:13px; padding:10px 16px; border-radius:999px; box-shadow:0 4px 12px rgba(0,0,0,.18); }
+  .phone .empty { position:absolute; left:14px; bottom:18px; font-size:11px; color:var(--soft); font-weight:700; display:flex; align-items:center; gap:6px; }
+</style>
+
+<h2>Agendita Dulce — 10 temas para mami</h2>
+<p class="subtitle">Cada tema cambia los colores de toda la app; las sandías y las flores quedan en todos. Mami elige el que quiera desde la app. Tocá los que más te gusten (podés marcar varios) y contame qué cambiarías.</p>
+
+<div class="themes" id="themes"></div>
+
+<script>
+const slice = (s=26) => `<svg width="${s}" height="${s*0.62}" viewBox="0 0 40 25"><path d="M1 3 A19 19 0 0 0 39 3 Z" fill="#5DAE63"/><path d="M4 3 A16 16 0 0 0 36 3 Z" fill="#EAF8DC"/><path d="M6.5 3 A13.5 13.5 0 0 0 33.5 3 Z" fill="#F4677F"/><ellipse cx="14" cy="8" rx="1.1" ry="1.7" fill="#3B2A2A"/><ellipse cx="20" cy="11" rx="1.1" ry="1.7" fill="#3B2A2A"/><ellipse cx="26" cy="8" rx="1.1" ry="1.7" fill="#3B2A2A"/><ellipse cx="20" cy="6" rx="1" ry="1.5" fill="#3B2A2A"/></svg>`;
+const flower = (c, s=16) => `<svg width="${s}" height="${s}" viewBox="0 0 20 20">${[0,72,144,216,288].map(a=>`<circle cx="${10+5*Math.cos(a*Math.PI/180)}" cy="${10+5*Math.sin(a*Math.PI/180)}" r="4" fill="${c}"/>`).join('')}<circle cx="10" cy="10" r="3" fill="#FFD66B"/></svg>`;
+const leaf = (c) => `<svg width="14" height="10" viewBox="0 0 14 10"><path d="M1 9 C2 2 8 0 13 1 C12 6 7 10 1 9Z" fill="${c}"/></svg>`;
+
+const T = [
+  { id:'sandia', n:'Sandía clásica', d:'Rosa sandía y verde cáscara. El tema de siempre.',
+    v:{bg:'#FFF1F3',card:'#FFFFFF',ink:'#7A1F33',soft:'#9C4A5C',primary:'#E2536D',onPrimary:'#FFFFFF',today:'#CDEFD4',onToday:'#1E5A2E',accentInk:'#2F7A45',border:'#FAD3DB',track:'#FBE0E6',doneBg:'#E9F8EE',doneBorder:'#BFE8CB',doneInk:'#2F7A45'}, fl:'#F7A8B8', lf:'#7CC48A'},
+  { id:'menta', n:'Menta fresca', d:'Fondo verde agua con toques de sandía.',
+    v:{bg:'#ECF9F2',card:'#FFFFFF',ink:'#1F4D35',soft:'#4B7A61',primary:'#E8607A',onPrimary:'#FFFFFF',today:'#FFD9E0',onToday:'#7A1F33',accentInk:'#C23D58',border:'#C9EBD8',track:'#D7F1E3',doneBg:'#DDF4E7',doneBorder:'#A9DFC0',doneInk:'#2A7048'}, fl:'#F7A8B8', lf:'#6DBE8A'},
+  { id:'durazno', n:'Durazno', d:'Cálido y suave, como una tarde de verano.',
+    v:{bg:'#FFF4EC',card:'#FFFFFF',ink:'#6E2E14',soft:'#94543A',primary:'#E2724A',onPrimary:'#FFFFFF',today:'#FFDCC7',onToday:'#6E2E14',accentInk:'#B5502A',border:'#FADCC9',track:'#FCE6D8',doneBg:'#E9F8EE',doneBorder:'#BFE8CB',doneInk:'#2F7A45'}, fl:'#FBB892', lf:'#8CC98F'},
+  { id:'lavanda', n:'Lavanda en flor', d:'Violeta clarito con florcitas.',
+    v:{bg:'#F6F1FF',card:'#FFFFFF',ink:'#43256B',soft:'#6C5390',primary:'#8C6AD8',onPrimary:'#FFFFFF',today:'#E3D8FF',onToday:'#36195E',accentInk:'#6E4CC2',border:'#E4DAFA',track:'#ECE5FC',doneBg:'#E9F8EE',doneBorder:'#BFE8CB',doneInk:'#2F7A45'}, fl:'#C9B5F5', lf:'#86C79A'},
+  { id:'cielo', n:'Cielo de verano', d:'Celeste tranquilo, se lee muy claro.',
+    v:{bg:'#EEF6FF',card:'#FFFFFF',ink:'#1D3B66',soft:'#4A6590',primary:'#4D8BD6',onPrimary:'#FFFFFF',today:'#D3E6FF',onToday:'#1D3B66',accentInk:'#2F6BB5',border:'#D4E5FA',track:'#E0ECFC',doneBg:'#E9F8EE',doneBorder:'#BFE8CB',doneInk:'#2F7A45'}, fl:'#A9CCF5', lf:'#86C79A'},
+  { id:'limonada', n:'Limonada', d:'Amarillo manteca, alegre y luminoso.',
+    v:{bg:'#FFFBEA',card:'#FFFFFF',ink:'#5B3E05',soft:'#806120',primary:'#F2B632',onPrimary:'#4A3000',today:'#FFEFB8',onToday:'#5B3E05',accentInk:'#A36F00',border:'#F7E9B5',track:'#FBF0C8',doneBg:'#E9F8EE',doneBorder:'#BFE8CB',doneInk:'#2F7A45'}, fl:'#F9D46B', lf:'#8CC98F'},
+  { id:'rosas', n:'Jardín de rosas', d:'Rosa intenso con rosas y hojas.',
+    v:{bg:'#FFF0F6',card:'#FFFFFF',ink:'#6B1D44',soft:'#93486F',primary:'#D24D8A',onPrimary:'#FFFFFF',today:'#FFD3E6',onToday:'#6B1D44',accentInk:'#B23574',border:'#F9D0E3',track:'#FCE0EC',doneBg:'#E9F8EE',doneBorder:'#BFE8CB',doneInk:'#2F7A45'}, fl:'#F49BC4', lf:'#7CC48A'},
+  { id:'huerta', n:'Huerta', d:'Verde salvia, como sus plantas.',
+    v:{bg:'#F2F7EC',card:'#FFFFFF',ink:'#2E4320',soft:'#58704A',primary:'#5E8A3E',onPrimary:'#FFFFFF',today:'#D9EBC6',onToday:'#2E4320',accentInk:'#4C7A2C',border:'#DCE9CD',track:'#E5F0D9',doneBg:'#DCEFD0',doneBorder:'#B9DBA2',doneInk:'#3D6B22'}, fl:'#F4A3B4', lf:'#7FB062'},
+  { id:'coral', n:'Coral', d:'Entre rosa y naranja, con mucha energía.',
+    v:{bg:'#FFF2EF',card:'#FFFFFF',ink:'#6A2219',soft:'#924B40',primary:'#E8665A',onPrimary:'#FFFFFF',today:'#FFD6CF',onToday:'#6A2219',accentInk:'#C0443A',border:'#FAD5CE',track:'#FCE2DD',doneBg:'#E9F8EE',doneBorder:'#BFE8CB',doneInk:'#2F7A45'}, fl:'#F8A79C', lf:'#7CC48A'},
+  { id:'noche', n:'Noche de sandía', d:'Modo oscuro para la noche, sin encandilar.',
+    v:{bg:'#1E1A22',card:'#2A2430',ink:'#FCE9EE',soft:'#D8B9C3',primary:'#FF8FA3',onPrimary:'#2A0E16',today:'#3E6B4C',onToday:'#E6FFEE',accentInk:'#8FDCA8',border:'#3B3242',track:'#3B3242',doneBg:'#22392B',doneBorder:'#35593F',doneInk:'#8FDCA8'}, fl:'#F48DA3', lf:'#6FBF84'},
+];
+
+const days = [['Lu',30],['Ma',1],['Mi',2],['Ju',3],['Vi',4],['Sá',5],['Do',6]];
+document.getElementById('themes').innerHTML = T.map((t,i) => {
+  const vars = Object.entries(t.v).map(([k,v])=>`--${k}:${v}`).join(';');
+  return `<div class="th" data-choice="${t.id}" onclick="toggleSelect(this)">
+    <div class="phone" style="${vars}">
+      <span class="flower" style="right:14px;top:12px">${flower(t.fl,18)}</span>
+      <span class="flower" style="right:38px;top:26px;opacity:.7">${leaf(t.lf)}</span>
+      <div class="hd"><div class="logo">${slice(28)}</div><div><div class="name">Agendita Dulce</div><div class="sub">30 nov – 6 dic</div></div></div>
+      <div class="strip">${days.map(([a,b],k)=>`<div class="d ${k===6?'today':''}">${a}<b>${b}</b></div>`).join('')}</div>
+      <div class="dt">Domingo 6 de diciembre</div>
+      <div class="card"><span class="tag">${slice(22)}</span><div class="tm">10:00</div><div class="tt">Regar las plantas 🌱</div><div class="bar"><i></i></div></div>
+      <div class="card done"><span class="tag">${flower(t.fl,16)}</span><div class="tm">15:00</div><div class="tt">Llamar a mi hijo 💕</div><div class="bar"><i></i></div></div>
+      <div class="card"><span class="tag">${leaf(t.lf)}</span><div class="tm">18:30</div><div class="tt">Comprar sandía 🍉</div><div class="bar"><i style="width:0"></i></div></div>
+      <div class="fab">+ Nueva tarea</div>
+    </div>
+    <h3>${i+1}. ${t.n}</h3><p>${t.d}</p>
+  </div>`;
+}).join('');
+</script>

@@ -1,0 +1,92 @@
+{
+  "name": "agenditadulce",
+  "version": "1.0.0",
+  "description": "Agendita Dulce — agenda pastel para el celular de mami",
+  "main": "src/main/main.js",
+  "author": "Agendita Dulce",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "build:web": "node scripts/build-web.js",
+    "prestart": "npm run build:web",
+    "start": "electron .",
+    "presmoke": "npm run build:web",
+    "smoke": "electron . --smoke",
+    "preshots": "npm run build:web",
+    "shots": "electron . --screenshot shots",
+    "shots:mobile": "node scripts/mobile-shots.js",
+    "build:mobile": "node scripts/build-mobile.js",
+    "android": "node scripts/android.js",
+    "icons": "node scripts/make-icons.js",
+    "icons:android": "node scripts/make-android-assets.js",
+    "fonts": "node scripts/copy-fonts.js",
+    "predist": "npm run build:web",
+    "dist": "electron-builder --win nsis",
+    "test": "node --test \"tests/**/*.test.js\"",
+    "themes": "node scripts/make-themes-css.js",
+    "probar": "node scripts/probar.js",
+    "publicar": "node scripts/publicar.js"
+  },
+  "build": {
+    "appId": "com.agenditadulce.app",
+    "productName": "Agendita Dulce",
+    "artifactName": "AgenditaDulce-${version}-${arch}.${ext}",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "icon": "build/icon.ico",
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json",
+      "!src/sync/**",
+      "!src/mobile/**",
+      "!src/renderer/platform-mobile.js",
+      "!data/**",
+      "!.cache/**",
+      "!.claude/**",
+      "!shots/**",
+      "!scripts/**",
+      "!dist/**",
+      "!android/**",
+      "!mobile/**"
+    ],
+    "win": {
+      "target": [
+        "portable",
+        "nsis"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "portable": {
+      "artifactName": "AgenditaDulce-${version}-portable.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "AgenditaDulce-${version}-setup.${ext}",
+      "shortcutName": "Agendita Dulce"
+    },
+    "electronDownload": {
+      "cache": ".cache/electron"
+    }
+  },
+  "devDependencies": {
+    "@capacitor/android": "^7.6.10",
+    "@capacitor/app": "^7.1.2",
+    "@capacitor/cli": "^7.6.10",
+    "@capacitor/core": "^7.6.10",
+    "@capacitor/haptics": "^7.0.5",
+    "@capacitor/local-notifications": "^7.0.7",
+    "@capacitor/preferences": "^7.0.4",
+    "@capacitor/splash-screen": "^7.0.5",
+    "@fontsource/fredoka": "^5.3.0",
+    "@fontsource/nunito": "^5.3.0",
+    "electron": "^45.3.4",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "firebase": "^13.4.0",
+    "firebase-tools": "^15.36.0"
+  }
+}

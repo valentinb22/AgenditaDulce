@@ -1,0 +1,585 @@
+/* Agendita Dulce — los 10 temas. GENERADO por scripts/make-themes-css.js desde
+   src/shared/themes.js: no editar a mano. Colores fijos (sin color-mix). */
+
+/* Sandía clásica: Rosa sandía y verde cáscara. */
+:root,
+:root[data-theme="sandia"] {
+  color-scheme: light;
+  --bg: #FFF1F3;
+  --bg-deco: #FCE1E6;
+  --card: #FFFFFF;
+  --ink: #7A1F33;
+  --ink-soft: #9C4A5C;
+  --primary: #C5485F;
+  --primary-hover: #A73D51;
+  --on-primary: #FFFFFF;
+  --pink: #F7A8B8;
+  --border: #FAD3DB;
+  --field-border: #AB6574;
+  --field-bg: #FFFFFF;
+  --lane: #FDE7EB;
+  --lavender: #CDEFD4;
+  --lavender-ink: #1E5A2E;
+  --on-lavender: #1E5A2E;
+  --today: #E9F8EC;
+  --mint: #BFE8CB;
+  --mint-ink: #2F7A45;
+  --done-bg: #E9F8EE;
+  --done-border: #BFE8CB;
+  --done-line: #79AC89;
+  --check-bg: #BFE8CB;
+  --check-ink: #065F46;
+  --butter: #FEF3C7;
+  --butter-ink: #92400E;
+  --danger: #DC2626;
+  --danger-ink: #B91C1C;
+  --danger-bg: #FEF2F2;
+  --danger-solid: #DC2626;
+  --danger-solid-hover: #B91C1C;
+  --on-danger: #FFFFFF;
+  --bar-bg: #FBE0E6;
+  --track: #FBE0E6;
+  --accent-ink: #2F7A45;
+  --flower: #F7A8B8;
+  --leaf: #7CC48A;
+  --focus-ring: rgba(197, 72, 95, 0.35);
+  --today-ring: rgba(205, 239, 212, 0.55);
+  --today-glow: rgba(205, 239, 212, 0.7);
+  --scrim: rgba(122, 31, 51, 0.26);
+  --toast-bg: #7A1F33;
+  --toast-ink: #FFF1F3;
+  --shadow: 0 6px 20px rgba(197, 72, 95, 0.1);
+  --shadow-lift: 0 10px 28px rgba(197, 72, 95, 0.16);
+  --drawer-shadow: -16px 0 48px rgba(122, 31, 51, 0.18);
+  --egg-veil: radial-gradient(ellipse 66% 72% at 50% 52%, rgba(255, 241, 243, 0.97) 0%, rgba(255, 241, 243, 0.93) 50%, rgba(253, 226, 231, 0.75) 80%, rgba(122, 31, 51, 0.22) 100%);
+  --egg-love: #7A1F33;
+  --egg-love-glow: 0 0 2px #FFF1F3, 0 0 16px rgba(247, 168, 184, 0.95), 0 0 34px rgba(197, 72, 95, 0.45);
+}
+
+/* Menta fresca: Verde agua con toques de sandía. */
+:root[data-theme="menta"] {
+  color-scheme: light;
+  --bg: #ECF9F2;
+  --bg-deco: #D9F1E4;
+  --card: #FFFFFF;
+  --ink: #1F4D35;
+  --ink-soft: #4B7A61;
+  --primary: #BF4F64;
+  --primary-hover: #A24355;
+  --on-primary: #FFFFFF;
+  --pink: #F7A8B8;
+  --border: #C9EBD8;
+  --field-border: #668E79;
+  --field-bg: #FFFFFF;
+  --lane: #DFF4E9;
+  --lavender: #FFD9E0;
+  --lavender-ink: #7A1F33;
+  --on-lavender: #7A1F33;
+  --today: #FFEEF1;
+  --mint: #A9DFC0;
+  --mint-ink: #2A7048;
+  --done-bg: #DDF4E7;
+  --done-border: #A9DFC0;
+  --done-line: #72A588;
+  --check-bg: #A9DFC0;
+  --check-ink: #065F46;
+  --butter: #FEF3C7;
+  --butter-ink: #92400E;
+  --danger: #DC2626;
+  --danger-ink: #B91C1C;
+  --danger-bg: #FEF2F2;
+  --danger-solid: #DC2626;
+  --danger-solid-hover: #B91C1C;
+  --on-danger: #FFFFFF;
+  --bar-bg: #D7F1E3;
+  --track: #D7F1E3;
+  --accent-ink: #C23D58;
+  --flower: #F7A8B8;
+  --leaf: #6DBE8A;
+  --focus-ring: rgba(191, 79, 100, 0.35);
+  --today-ring: rgba(255, 217, 224, 0.55);
+  --today-glow: rgba(255, 217, 224, 0.7);
+  --scrim: rgba(31, 77, 53, 0.26);
+  --toast-bg: #1F4D35;
+  --toast-ink: #ECF9F2;
+  --shadow: 0 6px 20px rgba(191, 79, 100, 0.1);
+  --shadow-lift: 0 10px 28px rgba(191, 79, 100, 0.16);
+  --drawer-shadow: -16px 0 48px rgba(31, 77, 53, 0.18);
+  --egg-veil: radial-gradient(ellipse 66% 72% at 50% 52%, rgba(236, 249, 242, 0.97) 0%, rgba(236, 249, 242, 0.93) 50%, rgba(219, 242, 229, 0.75) 80%, rgba(31, 77, 53, 0.22) 100%);
+  --egg-love: #1F4D35;
+  --egg-love-glow: 0 0 2px #ECF9F2, 0 0 16px rgba(247, 168, 184, 0.95), 0 0 34px rgba(191, 79, 100, 0.45);
+}
+
+/* Durazno: Cálido y suave, como una tarde de verano. */
+:root[data-theme="durazno"] {
+  color-scheme: light;
+  --bg: #FFF4EC;
+  --bg-deco: #FCE7D9;
+  --card: #FFFFFF;
+  --ink: #6E2E14;
+  --ink-soft: #94543A;
+  --primary: #B45B3B;
+  --primary-hover: #994D32;
+  --on-primary: #FFFFFF;
+  --pink: #FBB892;
+  --border: #FADCC9;
+  --field-border: #A46E58;
+  --field-bg: #FFFFFF;
+  --lane: #FDECE0;
+  --lavender: #FFDCC7;
+  --lavender-ink: #6E2E14;
+  --on-lavender: #6E2E14;
+  --today: #FFEFE6;
+  --mint: #BFE8CB;
+  --mint-ink: #2F7A45;
+  --done-bg: #E9F8EE;
+  --done-border: #BFE8CB;
+  --done-line: #79AC89;
+  --check-bg: #BFE8CB;
+  --check-ink: #065F46;
+  --butter: #FEF3C7;
+  --butter-ink: #92400E;
+  --danger: #DC2626;
+  --danger-ink: #B91C1C;
+  --danger-bg: #FEF2F2;
+  --danger-solid: #DC2626;
+  --danger-solid-hover: #B91C1C;
+  --on-danger: #FFFFFF;
+  --bar-bg: #FCE6D8;
+  --track: #FCE6D8;
+  --accent-ink: #B5502A;
+  --flower: #FBB892;
+  --leaf: #8CC98F;
+  --focus-ring: rgba(180, 91, 59, 0.35);
+  --today-ring: rgba(255, 220, 199, 0.55);
+  --today-glow: rgba(255, 220, 199, 0.7);
+  --scrim: rgba(110, 46, 20, 0.26);
+  --toast-bg: #6E2E14;
+  --toast-ink: #FFF4EC;
+  --shadow: 0 6px 20px rgba(180, 91, 59, 0.1);
+  --shadow-lift: 0 10px 28px rgba(180, 91, 59, 0.16);
+  --drawer-shadow: -16px 0 48px rgba(110, 46, 20, 0.18);
+  --egg-veil: radial-gradient(ellipse 66% 72% at 50% 52%, rgba(255, 244, 236, 0.97) 0%, rgba(255, 244, 236, 0.93) 50%, rgba(253, 232, 219, 0.75) 80%, rgba(110, 46, 20, 0.22) 100%);
+  --egg-love: #6E2E14;
+  --egg-love-glow: 0 0 2px #FFF4EC, 0 0 16px rgba(251, 184, 146, 0.95), 0 0 34px rgba(180, 91, 59, 0.45);
+}
+
+/* Lavanda en flor: Violeta clarito con florcitas. */
+:root[data-theme="lavanda"] {
+  color-scheme: light;
+  --bg: #F6F1FF;
+  --bg-deco: #ECE4FC;
+  --card: #FFFFFF;
+  --ink: #43256B;
+  --ink-soft: #6C5390;
+  --primary: #8262C8;
+  --primary-hover: #6F53AA;
+  --on-primary: #FFFFFF;
+  --pink: #C9B5F5;
+  --border: #E4DAFA;
+  --field-border: #826DA1;
+  --field-bg: #FFFFFF;
+  --lane: #F0EAFD;
+  --lavender: #E3D8FF;
+  --lavender-ink: #36195E;
+  --on-lavender: #36195E;
+  --today: #F2EDFF;
+  --mint: #BFE8CB;
+  --mint-ink: #2F7A45;
+  --done-bg: #E9F8EE;
+  --done-border: #BFE8CB;
+  --done-line: #79AC89;
+  --check-bg: #BFE8CB;
+  --check-ink: #065F46;
+  --butter: #FEF3C7;
+  --butter-ink: #92400E;
+  --danger: #DC2626;
+  --danger-ink: #B91C1C;
+  --danger-bg: #FEF2F2;
+  --danger-solid: #DC2626;
+  --danger-solid-hover: #B91C1C;
+  --on-danger: #FFFFFF;
+  --bar-bg: #ECE5FC;
+  --track: #ECE5FC;
+  --accent-ink: #6E4CC2;
+  --flower: #C9B5F5;
+  --leaf: #86C79A;
+  --focus-ring: rgba(130, 98, 200, 0.35);
+  --today-ring: rgba(227, 216, 255, 0.55);
+  --today-glow: rgba(227, 216, 255, 0.7);
+  --scrim: rgba(67, 37, 107, 0.26);
+  --toast-bg: #43256B;
+  --toast-ink: #F6F1FF;
+  --shadow: 0 6px 20px rgba(130, 98, 200, 0.1);
+  --shadow-lift: 0 10px 28px rgba(130, 98, 200, 0.16);
+  --drawer-shadow: -16px 0 48px rgba(67, 37, 107, 0.18);
+  --egg-veil: radial-gradient(ellipse 66% 72% at 50% 52%, rgba(246, 241, 255, 0.97) 0%, rgba(246, 241, 255, 0.93) 50%, rgba(237, 230, 253, 0.75) 80%, rgba(67, 37, 107, 0.22) 100%);
+  --egg-love: #43256B;
+  --egg-love-glow: 0 0 2px #F6F1FF, 0 0 16px rgba(201, 181, 245, 0.95), 0 0 34px rgba(130, 98, 200, 0.45);
+}
+
+/* Cielo de verano: Celeste tranquilo, se lee muy claro. */
+:root[data-theme="cielo"] {
+  color-scheme: light;
+  --bg: #EEF6FF;
+  --bg-deco: #E0EDFC;
+  --card: #FFFFFF;
+  --ink: #1D3B66;
+  --ink-soft: #4A6590;
+  --primary: #4176B5;
+  --primary-hover: #37649A;
+  --on-primary: #FFFFFF;
+  --pink: #A9CCF5;
+  --border: #D4E5FA;
+  --field-border: #657CA1;
+  --field-bg: #FFFFFF;
+  --lane: #E6F0FD;
+  --lavender: #D3E6FF;
+  --lavender-ink: #1D3B66;
+  --on-lavender: #1D3B66;
+  --today: #EBF4FF;
+  --mint: #BFE8CB;
+  --mint-ink: #2F7A45;
+  --done-bg: #E9F8EE;
+  --done-border: #BFE8CB;
+  --done-line: #79AC89;
+  --check-bg: #BFE8CB;
+  --check-ink: #065F46;
+  --butter: #FEF3C7;
+  --butter-ink: #92400E;
+  --danger: #DC2626;
+  --danger-ink: #B91C1C;
+  --danger-bg: #FEF2F2;
+  --danger-solid: #DC2626;
+  --danger-solid-hover: #B91C1C;
+  --on-danger: #FFFFFF;
+  --bar-bg: #E0ECFC;
+  --track: #E0ECFC;
+  --accent-ink: #2F6BB5;
+  --flower: #A9CCF5;
+  --leaf: #86C79A;
+  --focus-ring: rgba(65, 118, 181, 0.35);
+  --today-ring: rgba(211, 230, 255, 0.55);
+  --today-glow: rgba(211, 230, 255, 0.7);
+  --scrim: rgba(29, 59, 102, 0.26);
+  --toast-bg: #1D3B66;
+  --toast-ink: #EEF6FF;
+  --shadow: 0 6px 20px rgba(65, 118, 181, 0.1);
+  --shadow-lift: 0 10px 28px rgba(65, 118, 181, 0.16);
+  --drawer-shadow: -16px 0 48px rgba(29, 59, 102, 0.18);
+  --egg-veil: radial-gradient(ellipse 66% 72% at 50% 52%, rgba(238, 246, 255, 0.97) 0%, rgba(238, 246, 255, 0.93) 50%, rgba(225, 238, 253, 0.75) 80%, rgba(29, 59, 102, 0.22) 100%);
+  --egg-love: #1D3B66;
+  --egg-love-glow: 0 0 2px #EEF6FF, 0 0 16px rgba(169, 204, 245, 0.95), 0 0 34px rgba(65, 118, 181, 0.45);
+}
+
+/* Limonada: Amarillo manteca, alegre y luminoso. */
+:root[data-theme="limonada"] {
+  color-scheme: light;
+  --bg: #FFFBEA;
+  --bg-deco: #FBF1CD;
+  --card: #FFFFFF;
+  --ink: #5B3E05;
+  --ink-soft: #806120;
+  --primary: #F2B632;
+  --primary-hover: #CE9B2B;
+  --on-primary: #4A3000;
+  --pink: #F9D46B;
+  --border: #F7E9B5;
+  --field-border: #937941;
+  --field-bg: #FFFFFF;
+  --lane: #FDF4D6;
+  --lavender: #FFEFB8;
+  --lavender-ink: #5B3E05;
+  --on-lavender: #5B3E05;
+  --today: #FFF8DF;
+  --mint: #BFE8CB;
+  --mint-ink: #2F7A45;
+  --done-bg: #E9F8EE;
+  --done-border: #BFE8CB;
+  --done-line: #79AC89;
+  --check-bg: #BFE8CB;
+  --check-ink: #065F46;
+  --butter: #FEF3C7;
+  --butter-ink: #92400E;
+  --danger: #DC2626;
+  --danger-ink: #B91C1C;
+  --danger-bg: #FEF2F2;
+  --danger-solid: #DC2626;
+  --danger-solid-hover: #B91C1C;
+  --on-danger: #FFFFFF;
+  --bar-bg: #FBF0C8;
+  --track: #FBF0C8;
+  --accent-ink: #996800;
+  --flower: #F9D46B;
+  --leaf: #8CC98F;
+  --focus-ring: rgba(242, 182, 50, 0.35);
+  --today-ring: rgba(255, 239, 184, 0.55);
+  --today-glow: rgba(255, 239, 184, 0.7);
+  --scrim: rgba(91, 62, 5, 0.26);
+  --toast-bg: #5B3E05;
+  --toast-ink: #FFFBEA;
+  --shadow: 0 6px 20px rgba(242, 182, 50, 0.1);
+  --shadow-lift: 0 10px 28px rgba(242, 182, 50, 0.16);
+  --drawer-shadow: -16px 0 48px rgba(91, 62, 5, 0.18);
+  --egg-veil: radial-gradient(ellipse 66% 72% at 50% 52%, rgba(255, 251, 234, 0.97) 0%, rgba(255, 251, 234, 0.93) 50%, rgba(251, 242, 208, 0.75) 80%, rgba(91, 62, 5, 0.22) 100%);
+  --egg-love: #5B3E05;
+  --egg-love-glow: 0 0 2px #FFFBEA, 0 0 16px rgba(249, 212, 107, 0.95), 0 0 34px rgba(242, 182, 50, 0.45);
+}
+
+/* Jardín de rosas: Rosa intenso con rosas y hojas. */
+:root[data-theme="rosas"] {
+  color-scheme: light;
+  --bg: #FFF0F6;
+  --bg-deco: #FCDEEC;
+  --card: #FFFFFF;
+  --ink: #6B1D44;
+  --ink-soft: #93486F;
+  --primary: #C34780;
+  --primary-hover: #A63C6D;
+  --on-primary: #FFFFFF;
+  --pink: #F49BC4;
+  --border: #F9D0E3;
+  --field-border: #A36385;
+  --field-bg: #FFFFFF;
+  --lane: #FDE6F0;
+  --lavender: #FFD3E6;
+  --lavender-ink: #6B1D44;
+  --on-lavender: #6B1D44;
+  --today: #FFEBF4;
+  --mint: #BFE8CB;
+  --mint-ink: #2F7A45;
+  --done-bg: #E9F8EE;
+  --done-border: #BFE8CB;
+  --done-line: #79AC89;
+  --check-bg: #BFE8CB;
+  --check-ink: #065F46;
+  --butter: #FEF3C7;
+  --butter-ink: #92400E;
+  --danger: #DC2626;
+  --danger-ink: #B91C1C;
+  --danger-bg: #FEF2F2;
+  --danger-solid: #DC2626;
+  --danger-solid-hover: #B91C1C;
+  --on-danger: #FFFFFF;
+  --bar-bg: #FCE0EC;
+  --track: #FCE0EC;
+  --accent-ink: #B23574;
+  --flower: #F49BC4;
+  --leaf: #7CC48A;
+  --focus-ring: rgba(195, 71, 128, 0.35);
+  --today-ring: rgba(255, 211, 230, 0.55);
+  --today-glow: rgba(255, 211, 230, 0.7);
+  --scrim: rgba(107, 29, 68, 0.26);
+  --toast-bg: #6B1D44;
+  --toast-ink: #FFF0F6;
+  --shadow: 0 6px 20px rgba(195, 71, 128, 0.1);
+  --shadow-lift: 0 10px 28px rgba(195, 71, 128, 0.16);
+  --drawer-shadow: -16px 0 48px rgba(107, 29, 68, 0.18);
+  --egg-veil: radial-gradient(ellipse 66% 72% at 50% 52%, rgba(255, 240, 246, 0.97) 0%, rgba(255, 240, 246, 0.93) 50%, rgba(252, 224, 237, 0.75) 80%, rgba(107, 29, 68, 0.22) 100%);
+  --egg-love: #6B1D44;
+  --egg-love-glow: 0 0 2px #FFF0F6, 0 0 16px rgba(244, 155, 196, 0.95), 0 0 34px rgba(195, 71, 128, 0.45);
+}
+
+/* Huerta: Verde salvia, como sus plantas. */
+:root[data-theme="huerta"] {
+  color-scheme: light;
+  --bg: #F2F7EC;
+  --bg-deco: #E6EFDB;
+  --card: #FFFFFF;
+  --ink: #2E4320;
+  --ink-soft: #58704A;
+  --primary: #578039;
+  --primary-hover: #4A6D30;
+  --on-primary: #FFFFFF;
+  --pink: #F4A3B4;
+  --border: #DCE9CD;
+  --field-border: #718565;
+  --field-bg: #FFFFFF;
+  --lane: #EAF3E1;
+  --lavender: #D9EBC6;
+  --lavender-ink: #2E4320;
+  --on-lavender: #2E4320;
+  --today: #EEF6E5;
+  --mint: #B9DBA2;
+  --mint-ink: #3D6B22;
+  --done-bg: #DCEFD0;
+  --done-border: #B9DBA2;
+  --done-line: #7DA068;
+  --check-bg: #B9DBA2;
+  --check-ink: #065F46;
+  --butter: #FEF3C7;
+  --butter-ink: #92400E;
+  --danger: #DC2626;
+  --danger-ink: #B91C1C;
+  --danger-bg: #FEF2F2;
+  --danger-solid: #DC2626;
+  --danger-solid-hover: #B91C1C;
+  --on-danger: #FFFFFF;
+  --bar-bg: #E5F0D9;
+  --track: #E5F0D9;
+  --accent-ink: #4C7A2C;
+  --flower: #F4A3B4;
+  --leaf: #7FB062;
+  --focus-ring: rgba(87, 128, 57, 0.35);
+  --today-ring: rgba(217, 235, 198, 0.55);
+  --today-glow: rgba(217, 235, 198, 0.7);
+  --scrim: rgba(46, 67, 32, 0.26);
+  --toast-bg: #2E4320;
+  --toast-ink: #F2F7EC;
+  --shadow: 0 6px 20px rgba(87, 128, 57, 0.1);
+  --shadow-lift: 0 10px 28px rgba(87, 128, 57, 0.16);
+  --drawer-shadow: -16px 0 48px rgba(46, 67, 32, 0.18);
+  --egg-veil: radial-gradient(ellipse 66% 72% at 50% 52%, rgba(242, 247, 236, 0.97) 0%, rgba(242, 247, 236, 0.93) 50%, rgba(231, 240, 221, 0.75) 80%, rgba(46, 67, 32, 0.22) 100%);
+  --egg-love: #2E4320;
+  --egg-love-glow: 0 0 2px #F2F7EC, 0 0 16px rgba(244, 163, 180, 0.95), 0 0 34px rgba(87, 128, 57, 0.45);
+}
+
+/* Coral: Entre rosa y naranja, con mucha energía. */
+:root[data-theme="coral"] {
+  color-scheme: light;
+  --bg: #FFF2EF;
+  --bg-deco: #FCE2DD;
+  --card: #FFFFFF;
+  --ink: #6A2219;
+  --ink-soft: #924B40;
+  --primary: #BC5349;
+  --primary-hover: #A0473E;
+  --on-primary: #FFFFFF;
+  --pink: #F8A79C;
+  --border: #FAD5CE;
+  --field-border: #A2665D;
+  --field-bg: #FFFFFF;
+  --lane: #FDE8E4;
+  --lavender: #FFD6CF;
+  --lavender-ink: #6A2219;
+  --on-lavender: #6A2219;
+  --today: #FFEDE9;
+  --mint: #BFE8CB;
+  --mint-ink: #2F7A45;
+  --done-bg: #E9F8EE;
+  --done-border: #BFE8CB;
+  --done-line: #79AC89;
+  --check-bg: #BFE8CB;
+  --check-ink: #065F46;
+  --butter: #FEF3C7;
+  --butter-ink: #92400E;
+  --danger: #DC2626;
+  --danger-ink: #B91C1C;
+  --danger-bg: #FEF2F2;
+  --danger-solid: #DC2626;
+  --danger-solid-hover: #B91C1C;
+  --on-danger: #FFFFFF;
+  --bar-bg: #FCE2DD;
+  --track: #FCE2DD;
+  --accent-ink: #C0443A;
+  --flower: #F8A79C;
+  --leaf: #7CC48A;
+  --focus-ring: rgba(188, 83, 73, 0.35);
+  --today-ring: rgba(255, 214, 207, 0.55);
+  --today-glow: rgba(255, 214, 207, 0.7);
+  --scrim: rgba(106, 34, 25, 0.26);
+  --toast-bg: #6A2219;
+  --toast-ink: #FFF2EF;
+  --shadow: 0 6px 20px rgba(188, 83, 73, 0.1);
+  --shadow-lift: 0 10px 28px rgba(188, 83, 73, 0.16);
+  --drawer-shadow: -16px 0 48px rgba(106, 34, 25, 0.18);
+  --egg-veil: radial-gradient(ellipse 66% 72% at 50% 52%, rgba(255, 242, 239, 0.97) 0%, rgba(255, 242, 239, 0.93) 50%, rgba(253, 228, 223, 0.75) 80%, rgba(106, 34, 25, 0.22) 100%);
+  --egg-love: #6A2219;
+  --egg-love-glow: 0 0 2px #FFF2EF, 0 0 16px rgba(248, 167, 156, 0.95), 0 0 34px rgba(188, 83, 73, 0.45);
+}
+
+/* Noche de sandía: Modo oscuro para la noche, sin encandilar. */
+:root[data-theme="noche"] {
+  color-scheme: dark;
+  --bg: #1E1A22;
+  --bg-deco: #2E2734;
+  --card: #2A2430;
+  --ink: #FCE9EE;
+  --ink-soft: #D8B9C3;
+  --primary: #FF8FA3;
+  --primary-hover: #FFABBA;
+  --on-primary: #2A0E16;
+  --pink: #F48DA3;
+  --border: #3B3242;
+  --field-border: #BEA3AD;
+  --field-bg: #241F29;
+  --lane: #2F2835;
+  --lavender: #3E6B4C;
+  --lavender-ink: #E6FFEE;
+  --on-lavender: #E6FFEE;
+  --today: #33443D;
+  --mint: #35593F;
+  --mint-ink: #8FDCA8;
+  --done-bg: #22392B;
+  --done-border: #35593F;
+  --done-line: #639B76;
+  --check-bg: #8FDCA8;
+  --check-ink: #1E1A22;
+  --butter: #3A2C17;
+  --butter-ink: #FDE68A;
+  --danger: #F87171;
+  --danger-ink: #FCA5A5;
+  --danger-bg: #3A1520;
+  --danger-solid: #F87171;
+  --danger-solid-hover: #FCA5A5;
+  --on-danger: #1E1A22;
+  --bar-bg: #3B3242;
+  --track: #3B3242;
+  --accent-ink: #8FDCA8;
+  --flower: #F48DA3;
+  --leaf: #6FBF84;
+  --focus-ring: rgba(255, 143, 163, 0.35);
+  --today-ring: rgba(62, 107, 76, 0.55);
+  --today-glow: rgba(62, 107, 76, 0.7);
+  --scrim: rgba(8, 3, 12, 0.6);
+  --toast-bg: #FCE9EE;
+  --toast-ink: #1E1A22;
+  --shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+  --shadow-lift: 0 10px 28px rgba(0, 0, 0, 0.36);
+  --drawer-shadow: -16px 0 48px rgba(0, 0, 0, 0.45);
+  --egg-veil: radial-gradient(ellipse 66% 72% at 50% 52%, rgba(30, 26, 34, 0.97) 0%, rgba(30, 26, 34, 0.93) 50%, rgba(45, 38, 50, 0.75) 80%, rgba(8, 3, 12, 0.6) 100%);
+  --egg-love: #FCE9EE;
+  --egg-love-glow: 0 0 2px #1E1A22, 0 0 16px rgba(244, 141, 163, 0.95), 0 0 34px rgba(255, 143, 163, 0.45);
+}
+
+/* Muestras de la hoja de temas */
+.sw-sandia { background: #FFF1F3; border-color: #FAD3DB; }
+.sw-sandia i:nth-child(1) { background: #FFFFFF; border-color: #FAD3DB; }
+.sw-sandia i:nth-child(2) { background: #C5485F; }
+.sw-sandia i:nth-child(3) { background: #CDEFD4; }
+.sw-menta { background: #ECF9F2; border-color: #C9EBD8; }
+.sw-menta i:nth-child(1) { background: #FFFFFF; border-color: #C9EBD8; }
+.sw-menta i:nth-child(2) { background: #BF4F64; }
+.sw-menta i:nth-child(3) { background: #FFD9E0; }
+.sw-durazno { background: #FFF4EC; border-color: #FADCC9; }
+.sw-durazno i:nth-child(1) { background: #FFFFFF; border-color: #FADCC9; }
+.sw-durazno i:nth-child(2) { background: #B45B3B; }
+.sw-durazno i:nth-child(3) { background: #FFDCC7; }
+.sw-lavanda { background: #F6F1FF; border-color: #E4DAFA; }
+.sw-lavanda i:nth-child(1) { background: #FFFFFF; border-color: #E4DAFA; }
+.sw-lavanda i:nth-child(2) { background: #8262C8; }
+.sw-lavanda i:nth-child(3) { background: #E3D8FF; }
+.sw-cielo { background: #EEF6FF; border-color: #D4E5FA; }
+.sw-cielo i:nth-child(1) { background: #FFFFFF; border-color: #D4E5FA; }
+.sw-cielo i:nth-child(2) { background: #4176B5; }
+.sw-cielo i:nth-child(3) { background: #D3E6FF; }
+.sw-limonada { background: #FFFBEA; border-color: #F7E9B5; }
+.sw-limonada i:nth-child(1) { background: #FFFFFF; border-color: #F7E9B5; }
+.sw-limonada i:nth-child(2) { background: #F2B632; }
+.sw-limonada i:nth-child(3) { background: #FFEFB8; }
+.sw-rosas { background: #FFF0F6; border-color: #F9D0E3; }
+.sw-rosas i:nth-child(1) { background: #FFFFFF; border-color: #F9D0E3; }
+.sw-rosas i:nth-child(2) { background: #C34780; }
+.sw-rosas i:nth-child(3) { background: #FFD3E6; }
+.sw-huerta { background: #F2F7EC; border-color: #DCE9CD; }
+.sw-huerta i:nth-child(1) { background: #FFFFFF; border-color: #DCE9CD; }
+.sw-huerta i:nth-child(2) { background: #578039; }
+.sw-huerta i:nth-child(3) { background: #D9EBC6; }
+.sw-coral { background: #FFF2EF; border-color: #FAD5CE; }
+.sw-coral i:nth-child(1) { background: #FFFFFF; border-color: #FAD5CE; }
+.sw-coral i:nth-child(2) { background: #BC5349; }
+.sw-coral i:nth-child(3) { background: #FFD6CF; }
+.sw-noche { background: #1E1A22; border-color: #3B3242; }
+.sw-noche i:nth-child(1) { background: #2A2430; border-color: #3B3242; }
+.sw-noche i:nth-child(2) { background: #FF8FA3; }
+.sw-noche i:nth-child(3) { background: #3E6B4C; }

@@ -1,0 +1,25 @@
+{
+  "appId": "com.agenditadulce.app",
+  "appName": "Agendita Dulce",
+  "webDir": "mobile/www",
+  "loggingBehavior": "debug",
+  "android": {
+    "backgroundColor": "#FFF1F3",
+    "adjustMarginsForEdgeToEdge": "disable",
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": false,
+      "launchShowDuration": 3000,
+      "backgroundColor": "#FFF1F3",
+      "androidScaleType": "CENTER_INSIDE",
+      "showSpinner": false
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_heart",
+      "iconColor": "#C5485F",
+      "sound": "recordatorio.wav"
+    }
+  }
+}
