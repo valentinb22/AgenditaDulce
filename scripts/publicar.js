@@ -18,11 +18,13 @@ const env = devEnv();
 const kind = process.argv[2] || 'patch';
 const run = (cmd, args, opts = {}) => execFileSync(cmd, args, Object.assign({ cwd: root, env, encoding: 'utf8' }, opts));
 const git = (...args) => run('git', args).trim();
+// gh con el entorno normal: devEnv() mueve XDG_CONFIG_HOME al proyecto y gh no encontraría su sesión.
+const runGh = (gh, args, opts = {}) => run(gh, args, Object.assign({ env: process.env }, opts));
 
 function findGh() {
   const candidates = ['gh', path.join(process.env.ProgramFiles || 'C:\\Program Files', 'GitHub CLI', 'gh.exe')];
   for (const c of candidates) {
-    try { run(c, ['--version']); return c; } catch { /* siguiente */ }
+    try { runGh(c, ['--version']); return c; } catch { /* siguiente */ }
   }
   throw new Error('Falta GitHub CLI (gh). Instalalo desde https://cli.github.com y corré "gh auth login".');
 }
@@ -30,7 +32,7 @@ function findGh() {
 function main() {
   if (git('status', '--porcelain')) throw new Error('Hay cambios sin guardar (git status). Guardalos con un commit antes de publicar.');
   const gh = findGh();
-  try { run(gh, ['auth', 'status'], { stdio: 'pipe' }); } catch { throw new Error('GitHub CLI no tiene sesión. Corré "gh auth login".'); }
+  try { runGh(gh, ['auth', 'status'], { stdio: 'pipe' }); } catch { throw new Error('GitHub CLI no tiene sesión. Corré "gh auth login".'); }
   let remote = '';
   try { remote = git('remote', 'get-url', 'origin'); } catch { /* sin remoto */ }
   if (!isOurRemote(remote)) throw new Error(`El remoto "origin" tiene que ser github.com/${REPO} (ahora: ${remote || 'ninguno'}).`);
@@ -75,7 +77,7 @@ function main() {
     `  gh release create ${tag} "${apk}" --repo ${REPO} --title "Agendita Dulce ${version}" --notes "..."`,
   ].filter(Boolean).join('\n');
   try { run('git', push, { stdio: 'inherit' }); } catch { throw new Error(`No se pudo subir a GitHub. Para terminar la ${version}:\n${howTo(1)}`); }
-  try { run(gh, release, { stdio: 'inherit' }); } catch { throw new Error(`El código se subió pero no se creó la release. Para terminar la ${version}:\n${howTo(2)}`); }
+  try { runGh(gh, release, { stdio: 'inherit' }); } catch { throw new Error(`El código se subió pero no se creó la release. Para terminar la ${version}:\n${howTo(2)}`); }
   console.log(`\nListo: release ${tag} publicada. En el celular: Ajustes → "Comprobar actualizaciones".`);
 }
 
